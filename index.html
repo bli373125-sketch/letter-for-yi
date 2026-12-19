@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23efbd73' d='M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z'/%3E%3C/svg%3E">
+    <title>光年之外的回信 · 致怡姐</title>
+    <style>
+      html, body { background: #070504; margin: 0; padding: 0; overflow: hidden; }
+      [hidden], .overlay-modal.hidden { display: none !important; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DbbLjnLh.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-DH7o74P4.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-D-kpWfXS.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas"></canvas>
+
+      <!-- FPS Crosshair Reticle (shown in F pointer-lock mode) -->
+      <div id="fps-reticle" class="fps-reticle" aria-hidden="true"></div>
+
+      <!-- Minimal Floating Interaction Prompt Pill -->
+      <div id="hover-prompt" class="hover-prompt" aria-live="polite"></div>
+
+      <!-- Top HUD -->
+      <header id="hud-top" class="hud-layer">
+        <div class="brand-chip">
+          <span class="brand-dot"></span>
+          <div>
+            <div class="brand-title" id="hud-title">光年之外的回信</div>
+            <div class="brand-sub" id="hud-subtitle">DECEMBER 25 · 致怡姐的一封轨道圣诞来信</div>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button class="hud-btn gift-chip" id="btn-gift-progress" title="查看已收集的盲盒寄语">
+            <span class="gift-icon">🎁</span>
+            <span id="gift-progress-text">0 / 6</span>
+          </button>
+
+          <button class="hud-btn" id="btn-view-exterior" title="快捷键 V">穿窗外景<span class="kbd-hint"> (V)</span></button>
+          <button class="hud-btn" id="btn-zero-g" title="快捷键 G">失重<span class="kbd-hint"> (G)</span></button>
+          <button class="hud-btn" id="btn-photo-mode" title="纪念拍照（快捷键 P）">📸 拍照<span class="kbd-hint"> (P)</span></button>
+
+          <div class="menu-wrap">
+            <button class="hud-btn" id="btn-mode-menu">模式与巡游 ▾</button>
+            <div class="mode-dropdown" id="mode-dropdown">
+              <div class="prop-menu">
+                <button data-keepsake="projector">放映机<span class="kbd-hint"> (8)</span></button>
+                <button data-keepsake="radio">电台<span class="kbd-hint"> (9)</span></button>
+                <button data-keepsake="watch">怀表<span class="kbd-hint"> (0)</span></button>
+                <button data-keepsake="robot">机器人<span class="kbd-hint"> (R)</span></button>
+              </div>
+              <div class="menu-divider"></div>
+              <button class="menu-item" id="btn-tree-style">切换圣诞树风格：金雪冷杉<span class="kbd-hint"> (T)</span></button>
+              <button class="menu-item" id="btn-engineering">工程线框与点云<span class="kbd-hint"> (E)</span></button>
+              <button class="menu-item desktop-only" id="btn-fps-mode">准星沉浸 FPS 模式<span class="kbd-hint"> (F)</span></button>
+              <div class="menu-divider"></div>
+              <button class="menu-item" id="btn-director-16">16:9 导演演示</button>
+              <button class="menu-item" id="btn-director-9">9:16 导演演示</button>
+              <button class="menu-item" id="btn-menu-photo">📸 纪念拍照 · 玩偶合影<span class="kbd-hint"> (P)</span></button>
+              <div class="menu-divider"></div>
+              <button class="menu-item" id="btn-preset-front">前舱观景客厅<span class="kbd-hint"> (1)</span></button>
+              <button class="menu-item" id="btn-preset-lounge">观景沙发与茶几黑胶角<span class="kbd-hint"> (7)</span></button>
+              <button class="menu-item" id="btn-preset-aft">转身看后舱卧房与气密门<span class="kbd-hint"> (2)</span></button>
+              <button class="menu-item" id="btn-preset-bed">卧室与床尾来信<span class="kbd-hint"> (3)</span></button>
+              <button class="menu-item" id="btn-preset-tree">圣诞树<span class="kbd-hint"> (4)</span></button>
+              <button class="menu-item" id="btn-preset-desk">书桌与相册<span class="kbd-hint"> (5)</span></button>
+              <button class="menu-item" id="btn-preset-gifts">树下拆礼物<span class="kbd-hint"> (6)</span></button>
+              <button class="menu-item" id="btn-hide-hud">隐藏全部 UI · 录屏<span class="kbd-hint"> (H)</span></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Bottom Desktop Keybind Hint -->
+      <footer id="hud-bottom" class="hud-layer">
+        <div class="hint-pill">
+          <span><kbd>WASD</kbd> 漫游</span>
+          <span><kbd>Shift</kbd> 快走</span>
+          <span><kbd>C</kbd> 蹲起</span>
+          <span><kbd>左键点击</kbd> 交互拆盒</span>
+          <span><kbd>拖拽 / F</kbd> 环视 / FPS</span>
+          <span><kbd>V</kbd> 外景</span>
+          <span><kbd>G</kbd> 失重</span>
+          <span><kbd>T</kbd> 换圣诞树</span>
+          <span><kbd>E</kbd> 线框</span>
+          <span><kbd>P</kbd> 拍照</span>
+          <span><kbd>H</kbd> 藏 UI</span>
+        </div>
+      </footer>
+
+      <!-- Gift Unboxed Personal Note Card -->
+      <aside id="gift-note-card" class="gift-note-card" aria-live="polite">
+        <div class="gift-note-tag" id="gift-note-tag">盲盒 #01</div>
+        <div class="gift-note-title" id="gift-note-title">星芒毛线小熊</div>
+        <div class="gift-note-body" id="gift-note-body"></div>
+        <div class="gift-note-effect" id="gift-note-effect"></div>
+      </aside>
+
+      <!-- 6/6 Meteor Shower Starry Sky Blessing Overlay -->
+      <div id="finale-sky-caption" class="finale-sky-caption" aria-live="polite" hidden>
+        <div class="sky-eyebrow">✦ METEOR SHOWER · DEC 25 ✦</div>
+        <div class="sky-line" id="finale-sky-line"></div>
+      </div>
+
+      <!-- Status Toast -->
+      <div id="status-toast" class="status-toast" aria-live="polite"></div>
+
+      <!-- 6/6 Interrupted Finale Resume Pill -->
+      <button type="button" id="btn-resume-finale" class="resume-finale-pill hud-layer" hidden>✨ 继续观看流星雨终章</button>
+
+      <!-- Mobile Virtual Joystick & Floating Quick Buttons (shown on touch devices) -->
+      <div id="mobile-controls" class="mobile-controls hud-layer">
+        <div id="mobile-joystick" class="mobile-joystick">
+          <div class="joystick-ring"></div>
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+        <div class="mobile-quick-btns">
+          <button class="mob-btn" id="mob-crouch">蹲</button>
+          <button class="mob-btn" id="mob-zerog">失重</button>
+          <button class="mob-btn" id="mob-exterior">外景</button>
+        </div>
+      </div>
+
+      <!-- Welcome Boarding Card (Gift Ritual & AudioContext Unlock) -->
+      <div id="welcome-modal" class="overlay-modal">
+        <div class="welcome-card">
+          <div class="welcome-eyebrow" id="welcome-eyebrow">DECEMBER 25 · LETTER FROM ORBIT</div>
+          <h1 class="welcome-title" id="welcome-title">怡姐，欢迎登上<strong>光年之外的回信</strong></h1>
+          <p class="welcome-message" id="welcome-message">窗外是近地轨道上安静发光的蔚蓝地球与无垠星海，舱内替你留了一盏暖琥珀灯、一棵点亮的圣诞树，还有树下 6 个等着你亲手拆开的盲盒礼盒。从几年前在峡谷里偶然相识，到如今又一个圣诞夜，愿这艘飘在群星之间的小飞船，能带给你一份轻松的好心情。</p>
+          <div class="welcome-tips">
+            <span>拆开树下的礼盒，收集六份惊喜</span>
+            <span>翻开床尾被角，拉开书桌抽屉，找一找藏起来的信和照片</span>
+            <span>轻触沙发旁的唱片机，换一首歌</span>
+          </div>
+          <div class="welcome-resume" id="welcome-resume" hidden></div>
+          <button class="primary-amber-btn" id="btn-board-ship" disabled>正在点亮暖舱星光…</button>
+        </div>
+      </div>
+
+      <!-- Reader Modal (Handwritten Postcard / Polaroid Photo Lightbox / Gift Collection) -->
+      <div id="reader-modal" class="overlay-modal hidden" hidden style="display: none">
+        <div class="reader-shell">
+          <button class="modal-close-btn" id="btn-close-modal" aria-label="关闭">✕</button>
+          <div id="reader-modal-body"></div>
+        </div>
+      </div>
+
+      <!-- 6/6 Finale Surprise Modal -->
+      <div id="finale-modal" class="overlay-modal hidden" hidden style="display: none">
+        <div class="welcome-card finale-card">
+          <div class="welcome-eyebrow">✨ ALL 6 SURPRISES UNLOCKED ✨</div>
+          <h2 class="welcome-title" id="finale-title">6 / 6 份深空惊喜已全部点亮</h2>
+          <p class="welcome-message" id="finale-message"></p>
+          <div class="finale-actions">
+            <button class="primary-amber-btn" id="btn-finale-exterior">穿窗飞入深空看流星</button>
+            <button class="hud-btn" id="btn-finale-replay">再看一遍流星雨</button>
+            <button class="hud-btn" id="btn-close-finale">留在暖舱继续逛</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="keepsake" aria-labelledby="prop-heading">
+      <button class="prop-close" aria-label="返回舱内">返回舱内　×</button>
+      <div class="prop-panel">
+        <h2 id="prop-heading"></h2>
+        <div class="prop-extra" hidden></div>
+        <p aria-live="polite"></p>
+        <label class="tuning" hidden>调频<input type="range" min="1195" max="1255" step="1" value="1200" aria-label="调频"/><output></output></label>
+        <div class="prop-buttons"></div>
+      </div>
+    </dialog>
+  </body>
+</html>
