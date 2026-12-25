@@ -14,13 +14,37 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23efbd73' d='M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z'/%3E%3C/svg%3E">
     <title>光年之外的回信 · 致怡姐</title>
+    <script>
+      (function () {
+        var cached = false;
+        try { cached = 'caches' in window && localStorage.getItem('ark_assets_cached_v1221') === '1'; } catch (e) {}
+        if (!cached) {
+          var urls = ['./models/cabin/interior-v9.glb', './models/cabin/room-v91.exr'];
+          for (var i = 0; i < urls.length; i++) {
+            var l = document.createElement('link');
+            l.rel = 'preload';
+            l.href = urls[i];
+            l.as = 'fetch';
+            l.crossOrigin = 'anonymous';
+            l.setAttribute('fetchpriority', 'high');
+            document.head.appendChild(l);
+          }
+        }
+      })();
+    </script>
     <style>
       html, body { background: #070504; margin: 0; padding: 0; overflow: hidden; }
       [hidden], .overlay-modal.hidden { display: none !important; }
     </style>
-    <script type="module" crossorigin src="./assets/index-B0naNlrn.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-ooRWiP3R.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Bcm9GYN7.css">
+    <script type="module" crossorigin src="./assets/index-CLGrUaN1.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-DpbP2YGV.js">
+    <link rel="modulepreload" crossorigin href="./assets/glb-loader-Cq3krKKk.js">
+    <link rel="modulepreload" crossorigin href="./assets/gift-config-D3uJ2Ljh.js">
+    <link rel="modulepreload" crossorigin href="./assets/textures-Dwbav7IE.js">
+    <link rel="modulepreload" crossorigin href="./assets/contact-pass-CZqSCYHF.js">
+    <link rel="modulepreload" crossorigin href="./assets/drawer-secrets-MAeozcz2.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-j2npW9Gk.css">
   </head>
   <body>
     <div id="app">
@@ -70,6 +94,7 @@
               </div>
               <div class="menu-divider"></div>
               <button class="menu-item" id="btn-starlight-clues">✨ 星光线索：关闭（不挡画面）</button>
+              <button class="menu-item mobile-only" id="btn-quality-mode">✨ 画质策略：高清锁定（始终清晰）</button>
               <button class="menu-item" id="btn-tree-style">切换圣诞树风格：金雪冷杉<span class="kbd-hint"> (T)</span></button>
               <button class="menu-item" id="btn-engineering">工程线框与点云<span class="kbd-hint"> (E)</span></button>
               <button class="menu-item desktop-only" id="btn-fps-mode">准星沉浸 FPS 模式<span class="kbd-hint"> (F)</span></button>
