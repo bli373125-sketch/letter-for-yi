@@ -36,15 +36,14 @@
       html, body { background: #070504; margin: 0; padding: 0; overflow: hidden; }
       [hidden], .overlay-modal.hidden { display: none !important; }
     </style>
-    <script type="module" crossorigin src="./assets/index-CLGrUaN1.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/preload-helper-PPVm8Dsz.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-DpbP2YGV.js">
-    <link rel="modulepreload" crossorigin href="./assets/glb-loader-Cq3krKKk.js">
+    <script type="module" crossorigin src="./assets/index-DEeT7761.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-BrlM6L8u.js">
+    <link rel="modulepreload" crossorigin href="./assets/glb-loader-CEuAZSC8.js">
     <link rel="modulepreload" crossorigin href="./assets/gift-config-D3uJ2Ljh.js">
-    <link rel="modulepreload" crossorigin href="./assets/textures-Dwbav7IE.js">
-    <link rel="modulepreload" crossorigin href="./assets/contact-pass-CZqSCYHF.js">
-    <link rel="modulepreload" crossorigin href="./assets/drawer-secrets-MAeozcz2.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-j2npW9Gk.css">
+    <link rel="modulepreload" crossorigin href="./assets/textures-DJtaIVKE.js">
+    <link rel="modulepreload" crossorigin href="./assets/contact-pass-BJzr3Lgg.js">
+    <link rel="modulepreload" crossorigin href="./assets/drawer-secrets-Cp3bQSJp.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-9lOjWDRS.css">
   </head>
   <body>
     <div id="app">
@@ -190,7 +189,23 @@
             <span>随时点右上角「🎁 手账」查看彩蛋发现清单，点「🎵」可一键静音</span>
           </div>
           <div class="welcome-resume" id="welcome-resume" hidden></div>
-          <button class="primary-amber-btn" id="btn-board-ship" disabled>正在点亮暖舱星光…</button>
+          <div class="welcome-progress-box" id="welcome-progress-box" aria-live="polite">
+            <div class="welcome-progress-head">
+              <span class="welcome-stage-text" id="welcome-stage-text">正在接收一封来自光年之外的回信……</span>
+              <span class="welcome-stage-pct" id="welcome-stage-pct">0%</span>
+            </div>
+            <div class="welcome-progress-track" id="welcome-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="welcome-progress-fill" id="welcome-progress-fill"></div>
+            </div>
+            <div class="welcome-prep-status" id="welcome-prep-status" hidden></div>
+          </div>
+          <div class="welcome-cta-row">
+            <button class="primary-amber-btn" id="btn-board-ship" disabled>正在准备暖舱惊喜…</button>
+            <div class="welcome-fallback-actions" id="welcome-fallback-actions" hidden>
+              <button type="button" class="welcome-secondary-btn" id="btn-retry-prep" hidden>重新加载未就绪项</button>
+              <button type="button" class="welcome-ghost-btn" id="btn-early-board" hidden>提前进入飞船</button>
+            </div>
+          </div>
         </div>
       </div>
 
